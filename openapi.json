@@ -69,6 +69,12 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
                     "mode": {
                       "type": "string"
                     },
@@ -76,12 +82,6 @@
                       "type": "string"
                     },
                     "uptime_seconds": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    },
-                    "version": {
                       "type": "string"
                     },
                     "service": {
@@ -123,6 +123,30 @@
         "operationId": "lyrics_get",
         "parameters": [
           {
+            "name": "pass",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "metadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fast",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "artist",
             "in": "query",
             "required": false,
@@ -131,7 +155,7 @@
             }
           },
           {
-            "name": "word",
+            "name": "mood",
             "in": "query",
             "required": false,
             "schema": {
@@ -139,7 +163,7 @@
             }
           },
           {
-            "name": "syllabus",
+            "name": "country",
             "in": "query",
             "required": false,
             "schema": {
@@ -147,7 +171,15 @@
             }
           },
           {
-            "name": "translate",
+            "name": "song",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "romanize",
             "in": "query",
             "required": false,
             "schema": {
@@ -171,7 +203,15 @@
             }
           },
           {
-            "name": "country",
+            "name": "word",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "syllabus",
             "in": "query",
             "required": false,
             "schema": {
@@ -187,31 +227,7 @@
             }
           },
           {
-            "name": "mood",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "romanize",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fast",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "pass",
+            "name": "translate",
             "in": "query",
             "required": false,
             "schema": {
@@ -220,22 +236,6 @@
           },
           {
             "name": "language",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "song",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "metadata",
             "in": "query",
             "required": false,
             "schema": {
@@ -279,28 +279,28 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "timestamp": {
-                      "type": "string"
-                    },
-                    "description": {
-                      "type": "string"
-                    },
                     "endpoints": {
                       "type": "string"
                     },
                     "status": {
                       "type": "string"
                     },
-                    "api": {
-                      "type": "string"
-                    },
                     "parameters": {
                       "type": "string"
                     },
-                    "fetchers": {
+                    "version": {
                       "type": "string"
                     },
-                    "version": {
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "api": {
+                      "type": "string"
+                    },
+                    "fetchers": {
                       "type": "string"
                     }
                   }
@@ -367,47 +367,7 @@
         "operationId": "v2_lyrics_get",
         "parameters": [
           {
-            "name": "artist",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "translate",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "allow_lower",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "romanize",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lite",
+            "name": "tier",
             "in": "query",
             "required": false,
             "schema": {
@@ -423,7 +383,7 @@
             }
           },
           {
-            "name": "song",
+            "name": "artist",
             "in": "query",
             "required": false,
             "schema": {
@@ -439,7 +399,47 @@
             }
           },
           {
-            "name": "tier",
+            "name": "song",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "romanize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "allow_lower",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "translate",
             "in": "query",
             "required": false,
             "schema": {
@@ -455,13 +455,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "allowed": {
+                    "err": {
                       "type": "string"
                     },
                     "tier": {
                       "type": "string"
                     },
-                    "err": {
+                    "allowed": {
                       "type": "string"
                     }
                   }
@@ -486,19 +486,19 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "v": {
-                      "type": "string"
-                    },
-                    "compression": {
+                    "ai": {
                       "type": "string"
                     },
                     "byok": {
                       "type": "string"
                     },
+                    "v": {
+                      "type": "string"
+                    },
                     "providers": {
                       "type": "string"
                     },
-                    "ai": {
+                    "compression": {
                       "type": "string"
                     },
                     "tiers": {
@@ -526,25 +526,25 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "v": {
+                    "status": {
                       "type": "string"
                     },
-                    "timestamp": {
+                    "cache": {
                       "type": "string"
                     },
                     "negative_cache": {
                       "type": "string"
                     },
-                    "status": {
-                      "type": "string"
-                    },
-                    "singleflight": {
+                    "timestamp": {
                       "type": "string"
                     },
                     "providers": {
                       "type": "string"
                     },
-                    "cache": {
+                    "singleflight": {
+                      "type": "string"
+                    },
+                    "v": {
                       "type": "string"
                     }
                   }
@@ -629,13 +629,13 @@
                     "status": {
                       "type": "string"
                     },
-                    "error": {
-                      "type": "string"
-                    },
                     "query": {
                       "type": "string"
                     },
                     "results": {
+                      "type": "string"
+                    },
+                    "error": {
                       "type": "string"
                     },
                     "limit": {
@@ -740,16 +740,16 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": {
+                    "pool_size": {
                       "type": "string"
                     },
-                    "error": {
+                    "status": {
                       "type": "string"
                     },
                     "message": {
                       "type": "string"
                     },
-                    "pool_size": {
+                    "error": {
                       "type": "string"
                     }
                   }
@@ -783,16 +783,16 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": {
+                    "pool_size": {
                       "type": "string"
                     },
-                    "error": {
+                    "status": {
                       "type": "string"
                     },
                     "message": {
                       "type": "string"
                     },
-                    "pool_size": {
+                    "error": {
                       "type": "string"
                     }
                   }
@@ -824,16 +824,16 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": {
+                    "pool_size": {
                       "type": "string"
                     },
-                    "error": {
+                    "status": {
                       "type": "string"
                     },
                     "message": {
                       "type": "string"
                     },
-                    "pool_size": {
+                    "error": {
                       "type": "string"
                     }
                   }
@@ -858,13 +858,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "pool_size": {
+                      "type": "string"
+                    },
                     "status": {
                       "type": "string"
                     },
                     "proxies": {
-                      "type": "string"
-                    },
-                    "pool_size": {
                       "type": "string"
                     }
                   }
@@ -889,13 +889,13 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "pool_size": {
+                      "type": "string"
+                    },
                     "status": {
                       "type": "string"
                     },
                     "message": {
-                      "type": "string"
-                    },
-                    "pool_size": {
                       "type": "string"
                     }
                   }
@@ -923,13 +923,13 @@
                     "status": {
                       "type": "string"
                     },
-                    "config": {
-                      "type": "string"
-                    },
                     "error": {
                       "type": "string"
                     },
                     "timestamp": {
+                      "type": "string"
+                    },
+                    "config": {
                       "type": "string"
                     }
                   }
@@ -954,19 +954,19 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "timestamp": {
+                    "status": {
                       "type": "string"
                     },
                     "message": {
                       "type": "string"
                     },
-                    "status": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "timestamp": {
                       "type": "string"
                     },
                     "config": {
-                      "type": "string"
-                    },
-                    "error": {
                       "type": "string"
                     }
                   }
@@ -1112,7 +1112,7 @@
         "operationId": "top_queries_get",
         "parameters": [
           {
-            "name": "country",
+            "name": "days",
             "in": "query",
             "required": false,
             "schema": {
@@ -1120,7 +1120,7 @@
             }
           },
           {
-            "name": "days",
+            "name": "country",
             "in": "query",
             "required": false,
             "schema": {
