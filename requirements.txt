@@ -31,7 +31,7 @@ python-dotenv==1.2.4         # load .env in development
 
 # ── Lyrics sources ───────────────────────────────────────────
 ytmusicapi==1.12.4           # YouTube Music (no auth required)
-yt-dlp>=2026.6.9             # YouTube fallback / audio info + subtitle extraction
+yt-dlp>=2026.11.23             # YouTube fallback / audio info + subtitle extraction
 youtube-transcript-api==1.2.5 # YouTube caption/transcript fetcher (Layer 2 of YouTube source)
 syncedlyrics==1.0.1          # Synced LRC lyrics: NetEase, Megalobiz, Musixmatch providers
 lxml==6.2.0                  # Apple Music TTML parsing (src/sources/apple_music_fetcher.py)
